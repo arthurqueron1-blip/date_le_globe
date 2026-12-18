@@ -1,6 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><title>Millésime, datez le globe</title>
+<html lang="fr"><head><meta charset="utf-8"><title>Date le globe</title>
 <meta name="claude:search" content="Jeu de devinette bilingue (français / anglais) : un globe 3D montre les frontières, les noms d’États et les villes du monde à une année cachée entre 500 av. J.-C. et 2020. On fait tourner le globe, on repère les indices, puis on règle une fourchette d’années. Chaque globe est ancré sur un fait historique daté, expliqué après la réponse.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,7 +49,7 @@ button.go:focus-visible,.zoom button:focus-visible{outline:2px solid var(--ink);
 .mu{color:var(--mute);font-size:.88em}</style></head><body>
 <main>
 <section>
- <div class="hd"><h1>Millésime</h1><button id="lang" class="lang" aria-label="Language / Langue">EN</button></div>
+ <div class="hd"><h1>Date le globe</h1><button id="lang" class="lang" aria-label="Language / Langue">EN</button></div>
  <p class="sub" id="intro"></p>
  <div id="globe"><canvas id="cv"></canvas><div class="tip" id="tip"></div><div class="zoom"><button id="zi">+</button><button id="zo">−</button></div></div>
 </section>
@@ -191,7 +190,7 @@ function applyLang(){
  $('intro').textContent=x.intro;$('lg1').textContent=x.lg1(W(S.t));$('lg2').textContent=x.lg2;$('note').textContent=x.note;$('lang').textContent=x.btn;
  $('zi').setAttribute('aria-label',x.zi);$('zo').setAttribute('aria-label',x.zo);cv.setAttribute('aria-label',x.cv);A.setAttribute('aria-label',x.ra);B.setAttribute('aria-label',x.rb);
  $('lbA').textContent=x.from;$('lbB').textContent=x.to;NA.setAttribute('aria-label',x.ra);NB.setAttribute('aria-label',x.rb);
- document.title=LANG==='fr'?'Millésime, datez le globe':'Millésime, date the globe';
+ document.title=LANG==='fr'?'Date le globe':'Date the globe';
  $('rd').textContent=x.round(S.r+1);$('sc').textContent=S.score+' '+x.pt;
  $('go').textContent=S.fin?x.again:S.done?(S.r+1<N?x.next:x.fin):x.ok;
  upd();if(S.done)showRes();
@@ -236,5 +235,3 @@ $('lang').onclick=()=>{LANG=LANG==='fr'?'en':'fr';applyLang()};
 start();applyLang();size();
 
 </script></body></html>
-
-</body></html>
