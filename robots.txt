@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://arthurqueron1-blip.github.io/date_le_globe/sitemap.xml
+Sitemap: https://dateleglobe.fr/sitemap.xml
