@@ -97,9 +97,10 @@ for(const l of Object.keys(T))if(!MOIS[l])MOIS[l]=[...Array(12)].map((_,i)=>new 
 function fmtY(y){y=Math.round(y);if(y<=0){const n=-y||1;return L().bc(n)}if(y<1000)return L().ad(y);return String(y)}
 const when=e=>e[1]?`${MOIS[LANG][e[1]-1]} ${fmtY(e[0])}`:fmtY(e[0]);
 const etx=e=>LOC()==='fr'?e[3]:e[4];
-const nameOf=i=>i<0?'':(LOC()==='fr'?D.F[i]:D.N[i]);
-const cityName=c=>LOC()==='fr'?c[3]:c[4];
-function nm(c,t){for(const o of c[5])if(t<o[0])return LOC()==='fr'?o[1]:o[2];return cityName(c)}
+const nameOf=i=>i<0?'':LANG==='fr'?D.F[i]:(D.L&&D.L[LANG]&&D.L[LANG][i])||D.N[i];
+const ctr=(fr,en)=>LANG==='fr'?fr:(D.CT&&D.CT[LANG]&&D.CT[LANG][fr])||en;
+const cityName=c=>ctr(c[3],c[4]);
+function nm(c,t){for(const o of c[5])if(t<o[0])return ctr(o[1],o[2]);return cityName(c)}
 const alive=(c,t)=>c[2]<=t&&(c[6]===0||t<=c[6]);
 const W=t=>t<1000?150:t<1700?80:30;
 const FW=t=>t<1700?40:5;
@@ -130,7 +131,7 @@ function draw(){
  MK=[];for(const f of smalls(S.snap)){const c=path.centroid(f);if(isFinite(c[0]))MK.push([c[0],c[1],f])}
  ctx.beginPath();path({type:'Sphere'});ctx.strokeStyle=css('--line');ctx.lineWidth=1.5;ctx.stroke();
  const ctr=[S.rot[0],S.rot[1]],boxes=[],ink=css('--ink'),brass=css('--brass'),mute=css('--mute'),win=W(S.t);
- ctx.font='600 12px "Hanken Grotesk",sans-serif';ctx.textBaseline='middle';
+ ctx.font='600 12px "Hanken Grotesk",sans-serif';ctx.textBaseline='middle';ctx.textAlign='left';
  const list=C.filter(c=>alive(c,S.t)).sort((a,b)=>b[2]-a[2]);
  for(const c of list){
   if(d3.geoDistance([c[1],c[0]],ctr)>1.4)continue;

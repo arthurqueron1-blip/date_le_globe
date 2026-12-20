@@ -45,6 +45,11 @@ s = sub(r'<footer class="about">.*?</footer>', '''<footer class="about">
 <nav class="links" aria-label="Site pages"><a href="/" hreflang="fr" lang="fr">Version française</a> · <a href="/comment-jouer/" hreflang="fr">How to play (in French)</a> · <a href="/faq/" hreflang="fr">FAQ (in French)</a></nav>
 </footer>''', s)
 
+m = re.search(r'<nav class="topbar" aria-label="Navigation principale">(.*?)<ul>.*?</ul></div></nav>', s, re.S)
+if not m:
+    raise SystemExit("Motif introuvable dans index.html : barre de navigation")
+s = s.replace(m.group(0), '<nav class="topbar" aria-label="Main navigation">' + m.group(1).replace('href="/"', 'href="/en/"', 1) + '<ul><li><a href="/en/" aria-current="page">Play</a></li><li><a href="/comment-jouer/" hreflang="fr">How to play</a></li><li><a href="/faq/" hreflang="fr">FAQ</a></li><li><a href="/" hreflang="fr" lang="fr">Français</a></li></ul></div></nav>', 1)
+
 out = ROOT / "en" / "index.html"
 out.parent.mkdir(exist_ok=True)
 out.write_text(s, encoding="utf-8")
